@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --scroll-speed: 20s;
+            --img-width: 200px; /* Adjust based on your image size */
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f2f5;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Prevents scrollbars from the moving images */
+        }
+
+        /* Marquee Containers */
+        .marquee {
+            position: fixed;
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            display: none; /* Hidden until button is pressed */
+            background: rgba(255, 255, 255, 0.5);
+            padding: 10px 0;
+            z-index: 1;
+        }
+
+        .marquee.active {
+            display: flex;
+        }
+
+        .top-marquee { top: 0; border-bottom: 2px solid #ff477e; }
+        .bottom-marquee { bottom: 0; border-top: 2px solid #ff477e; }
+
+        /* The scrolling content */
+        .marquee-content {
+            display: flex;
+            width: max-content;
+        }
+
+        .marquee-content img {
+            width: var(--img-width);
+            height: 120px;
+            object-fit: cover;
+            margin: 0 10px;
+            border-radius: 8px;
+        }
+
+        /* Left to Right Animation */
+        .scroll-right {
+            animation: scroll-right var(--scroll-speed) linear infinite;
+        }
+
+        @keyframes scroll-right {
+            from { transform: translateX(-50%); }
+            to { transform: translateX(0); }
+        }
+
+        /* Right to Left Animation */
+        .scroll-left {
+            animation: scroll-left var(--scroll-speed) linear infinite;
+        }
+
+        @keyframes scroll-left {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Central Card Styling */
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .gif-container {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 15px;
+            background: white;
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .birthday-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            color: white;
+            background-color: #ff477e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        .mirrored {
+            transform: scaleX(-1);
+        }
+
+        .birthday-btn:hover { background-color: #ff0a54; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <!-- Top Marquee (Right to Left) -->
+    <div id="topMarquee" class="marquee top-marquee">
+        <div class="marquee-content scroll-left">
+            <!-- Set 1 (5 images) -->
+            <img src="https://picsum.photos/200/300?random=1" alt="1">
+            <img src="https://picsum.photos/200/300?random=2" alt="2">
+            <img src="https://picsum.photos/200/300?random=3" alt="3">
+            <img src="https://picsum.photos/200/300?random=4" alt="4">
+            <img src="https://picsum.photos/200/300?random=5" alt="5">
+            <!-- Duplicate Set (to make it seamless) -->
+            <img src="https://picsum.photos/200/300?random=1" alt="1">
+            <img src="https://picsum.photos/200/300?random=2" alt="2">
+            <img src="https://picsum.photos/200/300?random=3" alt="3">
+            <img src="https://picsum.photos/200/300?random=4" alt="4">
+            <img src="https://picsum.photos/200/300?random=5" alt="5">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="gif-container">
+            <!-- Replace this src with your GIF link -->
+            <img src="giphy.gif" alt="Birthday GIF" id="myGif">
+        </div>
+        <button class="birthday-btn" onclick="celebrate()">🎉 Happy Birthday! 🎉</button>
+    </div>
+
+    <!-- Bottom Marquee (Left to Right) -->
+    <div id="bottomMarquee" class="marquee bottom-marquee">
+        <div class="marquee-content scroll-right">
+            <!-- Set 1 -->
+            <img src="https://picsum.photos/200/300?random=6" alt="6">
+            <img src="https://picsum.photos/200/300?random=7" alt="7">
+            <img src="https://picsum.photos/200/300?random=8" alt="8">
+            <img src="https://picsum.photos/200/300?random=9" alt="9">
+            <img src="https://picsum.photos/200/300?random=10" alt="10">
+            <!-- Duplicate Set -->
+            <img src="https://picsum.photos/200/300?random=6" alt="6">
+            <img src="https://picsum.photos/200/300?random=7" alt="7">
+            <img src="https://picsum.photos/200/300?random=8" alt="8">
+            <img src="https://picsum.photos/200/300?random=9" alt="9">
+            <img src="https://picsum.photos/200/300?random=10" alt="10">
+        </div>
+    </div>
+
+    <script>
+        let first = true;
+        function celebrate() {
+            if (first) {
+                const audio = new Audio("audio.m4a");
+                audio.play();
+            }
+
+            const gif = document.getElementById("myGif");
+
+            gif.classList.toggle("mirrored");
+            // 1. Show the scrolling images
+            document.getElementById('topMarquee').classList.add('active');
+            document.getElementById('bottomMarquee').classList.add('active');
+
+            // 2. Initial Confetti burst
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            
+            // 3. Keep some confetti going!
+            let duration = 5 * 1000;
+            let animationEnd = Date.now() + duration;
+            let defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            let interval = setInterval(function() {
+              let timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              let particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+
+</body>
+</html>
